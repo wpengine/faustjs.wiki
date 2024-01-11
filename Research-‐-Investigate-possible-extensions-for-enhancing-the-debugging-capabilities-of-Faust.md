@@ -26,10 +26,25 @@ The idea is that we can use the Faust Error component to log any errors into the
 [ ] **TODO**: Create Faust Error Component that can report errors in Query Monitor Tool.
 
 
-## Integration with Developer Tools: Explore how Next.js integrates with popular browser developer tools (e.g., Chrome DevTools)
+### Integration with Developer Tools: Explore how Next.js integrates with popular browser developer tools (e.g., Chrome DevTools)
 
 Next.js generates and utilizes source maps during the build process. These source maps map the minified and transpiled code back to the original source code.
 
 While we don't have anything more to add here, we could improve this experience by providing detailed instructions on how to debug Next.js Apps with Chrome. See example guide here: https://blitzjs.com/docs/troubleshooting#vscode
 
 [ ] **TODO**: Add debugging instructions for VsCode
+
+### Instrumentation capabilities
+
+Next.js allows integrate monitoring and logging tools into your application under the experimental flagset.
+It provides a `register` function that can be exported from a instrumentation.ts|js file in the root directory of your project (or inside the src folder if using one). Next.js will then call register whenever a new Next.js server instance is bootstrapped.
+
+The benefits of this call is that it will be tied to the current Next.js server process at runtime and it can be used to initialise objects or services once the serve is started.
+
+There is an example usage of this instrumentation in the [OpenTelemetry example project](https://github.com/vercel/next.js/tree/canary/examples/with-opentelemetry)
+
+Next.js allows for customising the Intrumentation hook as well as mentioned in this guide: https://nextjs.org/docs/app/building-your-application/optimizing/open-telemetry#testing-your-instrumentation
+
+With this we can ideally bootstrap a server or an environment on cold start that can be used to send events and traces for development purposes. See example here: https://github.com/vercel/opentelemetry-collector-dev-setup
+
+

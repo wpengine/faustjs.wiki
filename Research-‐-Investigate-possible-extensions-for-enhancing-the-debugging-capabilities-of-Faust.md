@@ -22,3 +22,14 @@ export default function Page({ errorCode, stars }) {
 ```
 
 The idea is that we can use the Faust Error component to log any errors into the Query monitor and provide better context.
+
+[ ] **TODO**: Create Faust Error Component that can report errors in Query Monitor Tool.
+
+
+## Integration with Developer Tools: Explore how Next.js integrates with popular browser developer tools (e.g., Chrome DevTools)
+
+Next.js generates and utilizes source maps during the build process. These source maps map the minified and transpiled code back to the original source code.
+
+While we don't have anything more to add here, we could improve this experience by providing detailed instructions on how to debug Next.js Apps with Chrome. See example guide here: https://blitzjs.com/docs/troubleshooting#vscode
+
+[ ] **TODO**: Add debugging instructions for VsCode

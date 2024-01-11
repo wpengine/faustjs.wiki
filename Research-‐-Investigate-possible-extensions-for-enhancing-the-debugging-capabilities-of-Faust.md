@@ -1,0 +1,1 @@
+This is a Research document as part of the SPIKE work on https://github.com/wpengine/faustjs/issues/1715

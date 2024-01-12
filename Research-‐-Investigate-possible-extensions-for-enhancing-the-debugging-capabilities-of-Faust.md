@@ -51,4 +51,14 @@ With this we can ideally bootstrap a server or an environment on cold start that
 
 However if we delve into that space, we have to be careful because user might want to configure their own telemetry collection.
 
+## Apollo Client Query Monitoring
 
+Apollo client can be extended by [custom Links](https://www.apollographql.com/docs/react/api/link/introduction/).
+
+That gives us the possibility of applying logging and instrumentation callbacks in the client. See an [example](https://www.cncf.io/blog/2023/09/28/apollo-link-instrumentation-in-otel/) of how to do that in the following tutorial. 
+
+Other than that, Apollo offers a [DevTool](https://chromewebstore.google.com/detail/apollo-client-devtools/jdkknkkbebbapilgoeccciglkfbmbnfm) integration. Maybe it would be a good idea to enable this by default  on dev mode.
+
+We could for example add a logging Link that can be used to record the various queries on development and display them in the Query Monitor. 
+
+[ ] **TODO**: Set `connectToDevTools: true` Apollo Client config on dev mode.

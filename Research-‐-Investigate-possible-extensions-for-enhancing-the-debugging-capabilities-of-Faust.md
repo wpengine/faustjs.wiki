@@ -62,3 +62,6 @@ Other than that, Apollo offers a [DevTool](https://chromewebstore.google.com/det
 We could for example add a logging Link that can be used to record the various queries on development and display them in the Query Monitor. 
 
 [ ] **TODO**: Set `connectToDevTools: true` Apollo Client config on dev mode.
+
+
+### Integration with WordPress

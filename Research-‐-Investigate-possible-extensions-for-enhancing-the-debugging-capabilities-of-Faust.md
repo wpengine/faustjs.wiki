@@ -6,7 +6,7 @@ We write down our findings as we go.
 
 ### Built-in Tools: Investigate the debugging tools provided by Next.js out of the box, such as error reporting, logging, and source map support.
 
-*error.js*: Both Next.js App and Pages allow custom error pages to handle errors. When an unexpected runtime errors in [nested routes](https://nextjs.org/docs/app/building-your-application/routing#nested-routes) then the nearest `error` component will render in the place of that component. Users might have the option to reset or retry rendering this component.
+**error.js**: Both Next.js App and Pages allow custom error pages to handle errors. When an unexpected runtime errors in [nested routes](https://nextjs.org/docs/app/building-your-application/routing#nested-routes) then the nearest `error` component will render in the place of that component. Users might have the option to reset or retry rendering this component.
 
 In terms of improving the debugging capabilities of this error component Faust could provide default error components that can be used instead of the build in next.js component. For example:
 

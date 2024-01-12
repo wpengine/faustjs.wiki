@@ -51,7 +51,7 @@ With this we can ideally bootstrap a server or an environment on cold start that
 
 However if we delve into that space, we have to be careful because user might want to configure their own telemetry collection.
 
-## Apollo Client Query Monitoring
+### Apollo Client Query Monitoring
 
 Apollo client can be extended by [custom Links](https://www.apollographql.com/docs/react/api/link/introduction/).
 

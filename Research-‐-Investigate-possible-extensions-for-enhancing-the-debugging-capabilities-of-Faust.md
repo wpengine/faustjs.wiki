@@ -45,8 +45,10 @@ The benefits of this call is that it will be tied to the current Next.js server 
 
 There is an example usage of this instrumentation in the [OpenTelemetry example project](https://github.com/vercel/next.js/tree/canary/examples/with-opentelemetry)
 
-Next.js allows for customising the Intrumentation hook as well as mentioned in this guide: https://nextjs.org/docs/app/building-your-application/optimizing/open-telemetry#testing-your-instrumentation
+Next.js allows for customising the Intrumentation hook as well as mentioned in this [guide](https://nextjs.org/docs/app/building-your-application/optimizing/open-telemetry#testing-your-instrumentation): 
 
-With this we can ideally bootstrap a server or an environment on cold start that can be used to send events and traces for development purposes. See example here: https://github.com/vercel/opentelemetry-collector-dev-setup
+With this we can ideally bootstrap a server or an environment on cold start that can be used to send events and traces for development purposes. See example [here](https://github.com/vercel/opentelemetry-collector-dev-setup)
+
+However if we delve into that space, we have to be careful because user might want to configure their own telemetry collection.
 
 

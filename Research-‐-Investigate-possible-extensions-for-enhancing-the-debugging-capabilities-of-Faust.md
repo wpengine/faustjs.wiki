@@ -30,7 +30,9 @@ The idea is that we can use the Faust Error component to log any errors into the
 
 Next.js generates and utilizes source maps during the build process. These source maps map the minified and transpiled code back to the original source code.
 
-While we don't have anything more to add here, we could improve this experience by providing detailed instructions on how to debug Next.js Apps with Chrome. See example guide here: https://blitzjs.com/docs/troubleshooting#vscode
+While we don't have anything more to add here, we could improve this experience by providing detailed instructions on how to debug Next.js Apps with Chrome. See example guide here: https://blitzjs.com/docs/troubleshooting#vscode.
+
+React has it's own DevTools in Chrome(https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) which provide some basic info about the rendered components
 
 [ ] **TODO**: Add debugging instructions for VsCode
 

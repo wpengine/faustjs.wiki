@@ -63,5 +63,23 @@ We could for example add a logging Link that can be used to record the various q
 
 [ ] **TODO**: Set `connectToDevTools: true` Apollo Client config on dev mode.
 
-
 ### Integration with WordPress
+
+#### Via 3rd party Plugins
+WordPress has its own plugins that can capture Query information and logs. For example the [Query Monitor](https://wordpress.org/plugins/query-monitor/), [github](https://github.com/johnbillion/query-monitor) which allows debugging of database queries, PHP errors, hooks and actions, block editor blocks, enqueued scripts and stylesheets, HTTP API calls, and more.
+
+However this tools is enabled only on the Admin Side and we are not sure how we can extract the data from there. This would be another investigation effort.
+
+[ ] **TODO**: Investigate how we can access the Query Monitor plugin info from outside WP-Admin.
+
+#### By Instrumenting WordPress
+
+We can instrument common WordPress filters and actions and record specific queries based on the framework usage. There is an example of how the [WordpressInstrumentation](https://github.com/opentelemetry-php/contrib-auto-wordpress/blob/main/src/WordpressInstrumentation.php) works which gives us some ideas. 
+
+This would require WordPress to POST the data to an external service that collects the results.
+
+[ ] **TODO**: Investigate how we can Instrument WordPress for collecting query information.
+
+
+
+

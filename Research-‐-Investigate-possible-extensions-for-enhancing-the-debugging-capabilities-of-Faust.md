@@ -41,7 +41,7 @@ React has it's own DevTools in Chrome(https://chromewebstore.google.com/detail/r
 
 Node allows to interface with the Inspector API programatically. Although the [debugging guide](https://nodejs.org/en/guides/debugging-getting-started) mentions that it uses the `--inspect` flag, there are ways to do this without having to open a new port.
 
-For example with the [inspector](https://github.com/admazely/inspector) package, developers have direct access to the session debugger at runtime. With that info, we can try to programatically attach or detach breakpoints on live running applications via a proxy as long as we know the debugging script location and metadata.
+For example with the [inspector](https://github.com/admazely/inspector) package, developers have direct access to the session debugger at runtime. With this context, we can try to programatically attach or detach breakpoints on live running applications via a proxy as long as we know the debugging script location and metadata.
 
 Here is an example usage:
 

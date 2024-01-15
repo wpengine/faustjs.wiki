@@ -90,11 +90,19 @@ session.post('Runtime.runIfWaitingForDebugger', {}, () => {
   });
 
   // Function to handle script pause
-const handleScriptPause = async () => {
+const handleScriptPause = async (event) => {
     console.log('Script paused. Reacting to breakpoint...');
   
     // Add your logic to react to the breakpoint
     // For example, you can inspect variables, log messages, etc.
+
+     // Evaluate an expression within the call frame
+     const expressionResult = await session.post('Debugger.evaluateOnCallFrame', {
+      callFrameId: event.params.callFrames[0].callFrameId,
+      expression: 'console.log(res);',
+    });
+
+    console.log('Expression evaluated:', expressionResult);
   
     // Resume the script to continue execution
     await session.post('Debugger.resume');

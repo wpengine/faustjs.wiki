@@ -10,7 +10,7 @@ We write down our findings as we go.
 
 In terms of improving the debugging capabilities of this error component Faust could provide default error components that can be used instead of the build in next.js component. For example:
 
-```
+```js
 import {Error} from '@faustwp/core';
 
 // page.js

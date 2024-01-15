@@ -25,7 +25,6 @@ The idea is that we can use the Faust Error component to log any errors into the
 
 [ ] **TODO**: Create Faust Error Component that can report errors in Query Monitor Tool.
 
-
 ### Integration with Developer Tools: Explore how Next.js integrates with popular browser developer tools (e.g., Chrome DevTools)
 
 #### How to Debug Next.js apps
@@ -39,6 +38,75 @@ React has it's own DevTools in Chrome(https://chromewebstore.google.com/detail/r
 [ ] **TODO**: Add debugging instructions for VsCode
 
 #### Node Inspector API
+
+Node allows to interface with the Inspector API programatically. Although the [debugging guide](https://nodejs.org/en/guides/debugging-getting-started) mentions that it uses the `--inspect` flag, there are ways to do this without having to open a new port.
+
+For example with the [inspector](https://github.com/admazely/inspector) package, developers have direct access to the session debugger at runtime. With that info, we can try to programatically attach or detach breakpoints on live running applications via a proxy as long as we know the debugging script location and metadata.
+
+Here is an example usage:
+
+```js
+const http = require('http');
+const inspector = require('inspector');
+
+// Start the inspector session
+const session = new inspector.Session();
+session.connect();
+
+// Set up a HTTP server
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello, World!\n');
+});
+
+const PORT = 3000;
+
+// Listen on the specified port
+server.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}/`);
+});
+
+session.post('Debugger.enable');
+session.post('Debugger.setBreakpointsActive', {active: true});
+
+// Pause the script to allow attaching the debugger
+session.post('Runtime.runIfWaitingForDebugger', {}, () => {
+    console.log('Debugger attached. Setting breakpoints...');
+  
+    // Set a breakpoint at line 10
+    session.post('Debugger.setBreakpoint', {
+      location: {
+        scriptId: '82',  // Replace with the actual scriptId of the script you aim to debug
+        lineNumber: 9,  
+        columnNumber: 0,
+      },
+    }, (error, result) => {
+      if (error) {
+        console.error('Error setting breakpoint:', error);
+      } else {
+        console.log('Breakpoint set successfully:', result);
+      }
+    });
+  });
+
+  // Function to handle script pause
+const handleScriptPause = async () => {
+    console.log('Script paused. Reacting to breakpoint...');
+  
+    // Add your logic to react to the breakpoint
+    // For example, you can inspect variables, log messages, etc.
+  
+    // Resume the script to continue execution
+    await session.post('Debugger.resume');
+    console.log('Resumed script execution.');
+  };
+  
+// Listen for the Debugger.paused event
+session.on('Debugger.paused', handleScriptPause);
+```
+
+This is how for example the [google cloud debug node](https://github.com/googleapis/cloud-debug-nodejs) allows for debugging live applications without running the server in debug mode or with the `--inspect` flag.
+
 
 
 

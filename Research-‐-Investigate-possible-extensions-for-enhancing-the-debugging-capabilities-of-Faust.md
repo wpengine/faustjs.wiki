@@ -88,5 +88,20 @@ This would require WordPress to POST the data to an external service that collec
 [ ] **TODO**: Investigate how we can Instrument WordPress for collecting query information.
 
 
+## Explorable Options
 
+We now explore the possible paths to investigate for enhancing the debugging capabilities of Faust:
+
+#### By Instrumenting Faust using well known OpenTelemetry
+
+**Pros**
+
+
+**Cons**
+
+#### By developing up a custom Monitor Server that can be used for a Query Monitor Toolbar
+
+**Pros**
+
+**Cons**
 

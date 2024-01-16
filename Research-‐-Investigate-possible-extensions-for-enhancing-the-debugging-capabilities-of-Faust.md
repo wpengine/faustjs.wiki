@@ -199,7 +199,7 @@ As explained before, we can use the Node Inspector to inspect the state of a run
 Then we can develop either a VSCode plugin, a CLI tool or a QueryMonitor that can print and evaluate those breakpoints live.
 
 **Pros**
-- Technology already proven. See [snapshot-debugger](https://github.com/GoogleCloudPlatform/snapshot-debugger) and [lightrun](https://lightrun.com/).
+- Technology already proven. See [snapshot-debugger](https://github.com/GoogleCloudPlatform/snapshot-debugger), [lightrun](https://lightrun.com/) or [SideKick](https://github.com/runsidekick/sidekick)
 - Very useful for development purposes.
 
 **Cons**

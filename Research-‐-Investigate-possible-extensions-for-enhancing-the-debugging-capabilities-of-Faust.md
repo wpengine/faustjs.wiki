@@ -8,11 +8,11 @@ We write down our findings as we go.
 
 **error.js**: Both Next.js App and Pages allow custom error pages to handle errors. When an unexpected runtime errors in [nested routes](https://nextjs.org/docs/app/building-your-application/routing#nested-routes) then the nearest `error` component will render in the place of that component. Users might have the option to reset or retry rendering this component.
 
-In terms of improving the debugging capabilities of this error component Faust could provide default error components that can be used instead of the build in next.js component. For example:
+In terms of improving the debugging capabilities of this error component Faust could provide default error components that can be used instead of the build in the Next.js component. For example:
 
 ```js
 import {Error} from '@faustwp/core';
-
+// Error component logs error to QueryMonitor as well
 // page.js
 export default function Page({ errorCode, stars }) {
   if (errorCode) {
@@ -35,7 +35,7 @@ While we don't have anything more to add here, we could improve this experience 
 
 React has it's own DevTools in Chrome(https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) which provide some basic info about the rendered components
 
-[ ] **TODO**: Add debugging instructions for VsCode
+[ ] **TODO**: Add debugging instructions for VsCode + provide sample .vscode task
 
 #### Node Inspector API
 
@@ -43,7 +43,7 @@ Node allows to interface with the Inspector API programatically. Although the [d
 
 For example with the [inspector](https://github.com/admazely/inspector) package, developers have direct access to the session debugger at runtime. With this context, we can try to programatically attach or detach breakpoints on live running applications via a proxy as long as we know the debugging script location and metadata.
 
-Here is an example usage:
+Here is an example:
 
 ```js
 const http = require('http');
@@ -115,14 +115,12 @@ session.on('Debugger.paused', handleScriptPause);
 
 This is how for example the [google cloud debug node](https://github.com/googleapis/cloud-debug-nodejs) allows for debugging live applications without running the server in debug mode or with the `--inspect` flag.
 
-
-
-
+We could explore this idea of having a way to add/remove live inspector breakpoints without restarting in debug mode, but there are many technical challenges to accomn
 
 ### Instrumentation capabilities
 
-Next.js allows integrate monitoring and logging tools into your application under the experimental flagset.
-It provides a `register` function that can be exported from a instrumentation.ts|js file in the root directory of your project (or inside the src folder if using one). Next.js will then call register whenever a new Next.js server instance is bootstrapped.
+Next.js allows integrate monitoring and logging tools into your application under the `experimental` flagset.
+It provides a `register` function that can be exported from a `instrumentation.ts|js` file in the root directory of your project (or inside the src folder if using one). Next.js will then call register whenever a new Next.js server instance is bootstrapped.
 
 The benefits of this call is that it will be tied to the current Next.js server process at runtime and it can be used to initialise objects or services once the serve is started.
 
@@ -132,7 +130,7 @@ Next.js allows for customising the Intrumentation hook as well as mentioned in t
 
 With this we can ideally bootstrap a server or an environment on cold start that can be used to send events and traces for development purposes. See example [here](https://github.com/vercel/opentelemetry-collector-dev-setup)
 
-However if we delve into that space, we have to be careful because user might want to configure their own telemetry collection.
+However if we delve into that space, we have to be careful because user might want to configure their own telemetry collection. Ideally this telemetry setup should be independent of user provided telemetry.
 
 ### Apollo Client Query Monitoring
 
@@ -144,14 +142,14 @@ Other than that, Apollo offers a [DevTool](https://chromewebstore.google.com/det
 
 We could for example add a logging Link that can be used to record the various queries on development and display them in the Query Monitor. 
 
-[ ] **TODO**: Set `connectToDevTools: true` Apollo Client config on dev mode.
+[ ] **TODO**: Set `connectToDevTools: true` Apollo Client config on dev mode so that developer can use ApolloDev tools straightaway.
 
 ### Integration with WordPress
 
 #### Via 3rd party Plugins
 WordPress has its own plugins that can capture Query information and logs. For example the [Query Monitor](https://wordpress.org/plugins/query-monitor/), [github](https://github.com/johnbillion/query-monitor) which allows debugging of database queries, PHP errors, hooks and actions, block editor blocks, enqueued scripts and stylesheets, HTTP API calls, and more.
 
-However this tools is enabled only on the Admin Side and we are not sure how we can extract the data from there. This would be another investigation effort.
+However this tool is enabled only on the Admin Side and we are not sure how we can extract the data from there. This would be another possible path for investigation.
 
 [ ] **TODO**: Investigate how we can access the Query Monitor plugin info from outside WP-Admin.
 
@@ -163,17 +161,23 @@ This would require WordPress to POST the data to an external service that collec
 
 [ ] **TODO**: Investigate how we can Instrument WordPress for collecting query information.
 
-
 ## Explorable Options
 
 We now explore the possible paths to investigate for enhancing the debugging capabilities of Faust:
 
-#### By Instrumenting Faust using well known OpenTelemetry
+**1. By Instrumenting Faust using well known OpenTelemetry configuration for development purposes**
+
+We could setup a docker stack that runs on develop that will collect OpenTelemetry tracing info from both Next.js and WordPress(with a bit of effort). Then for UI we could use [Jaeger](https://www.jaegertracing.io/) or [zipkin](https://zipkin.io/) for performing tracing queries.
 
 **Pros**
-
+- Able to observe and introspect queries e2e from Next.js to WordPress.
+- Building blocks already implemented so we have to deal with setting up the required configuration and docker services.
+- Able to introspect both WordPress and Next.js with a bit of effort.
 
 **Cons**
+- Faust Instrumentation may interfere with user supplied instrumentation (via third party provider).
+- UI customization limited to what tracing tools can support.
+- Need to familirize with OpenTelemetry technologies and terminology.
 
 #### By developing up a custom Monitor Server that can be used for a Query Monitor Toolbar
 
@@ -181,3 +185,17 @@ We now explore the possible paths to investigate for enhancing the debugging cap
 
 **Cons**
 
+#### By creating a live snapshot debugger
+
+As explained before, we can use the Node Inspector to inspect the state of a running cloud application, at any code location, without stopping or slowing it down. It isn't a traditional process debugger but rather an always on, whole app debugger taking snapshots from any instance of the app.
+
+Then we can develop either a VSCode plugin, a CLI tool or a QueryMonitor that can print and evaluate those breakpoints live.
+
+**Pros**
+- Technology already proven. See (snapshot-debugger)[https://github.com/GoogleCloudPlatform/snapshot-debugger] and [lightrun](https://lightrun.com/).
+- Very useful for development purposes.
+
+**Cons**
+- High risk, High reward
+- Very complex technology both concept-wise but implementation-wise.
+- Has known specific limitations.

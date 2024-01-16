@@ -180,6 +180,8 @@ We could setup a docker stack that runs on develop that will collect OpenTelemet
 
 **2. By developing up a custom Monitor Server that can be used for a Query Monitor Toolbar**
 
+We develop a Query Monitor Toolbar which once clicked it will load a custom devTool similar to WordPress QueryMonitor plugin. Each tab will have to load data from an external service that we can query.
+
 **Pros**
 - UI customization.
 - Able to observe and introspect queries e2e from Next.js to WordPress (although a bit harder than doing it with OpenTelemetry).
@@ -187,6 +189,7 @@ We could setup a docker stack that runs on develop that will collect OpenTelemet
 
 **Cons**
 - Building blocks not implemented so we have to build everything from scratch.
+- We have to figure out where this service to query data is going to live.
 - Security concerns and technical limitations have to be accounted for. For example CORS, CSP and Networking connectivity blocklist etc.
 
 **3. By creating a live snapshot debugger**

@@ -172,20 +172,24 @@ We could setup a docker stack that runs on develop that will collect OpenTelemet
 **Pros**
 - Able to observe and introspect queries e2e from Next.js to WordPress.
 - Building blocks already implemented so we have to deal with setting up the required configuration and docker services.
-- Able to introspect both WordPress and Next.js with a bit of effort.
 
 **Cons**
 - Faust Instrumentation may interfere with user supplied instrumentation (via third party provider).
 - UI customization limited to what tracing tools can support.
-- Need to familirize with OpenTelemetry technologies and terminology.
+- Need to familiarize with OpenTelemetry technologies and terminology.
 
-#### By developing up a custom Monitor Server that can be used for a Query Monitor Toolbar
+**2. By developing up a custom Monitor Server that can be used for a Query Monitor Toolbar**
 
 **Pros**
+- UI customization.
+- Able to observe and introspect queries e2e from Next.js to WordPress (although a bit harder than doing it with OpenTelemetry).
+- No conflicts with user supplied instrumentation.
 
 **Cons**
+- Building blocks not implemented so we have to build everything from scratch.
+- Security concerns and technical limitations have to be accounted for. For example CORS, CSP and Networking connectivity blocklist etc.
 
-#### By creating a live snapshot debugger
+**3. By creating a live snapshot debugger**
 
 As explained before, we can use the Node Inspector to inspect the state of a running cloud application, at any code location, without stopping or slowing it down. It isn't a traditional process debugger but rather an always on, whole app debugger taking snapshots from any instance of the app.
 
